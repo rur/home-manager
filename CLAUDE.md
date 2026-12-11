@@ -54,6 +54,10 @@ nix build '.#homeConfigurations."ruaidhridevery@macbookpro".activationPackage'
 nix run . -- switch --flake '.#ruaidhridevery@macbookpro' --dry-run
 ```
 
+## Command Constraints
+
+- **Do not run broad `find`, `grep`, `rg`, `ls`, or similar scans across `/nix/store`.** It is enormous and such commands are slow and wasteful. Only read or search a store path when you already have an exact path (e.g. one printed by `nix eval`, `nix build`, or a realised symlink), and then target that specific file or directory directly.
+
 ## Key Configuration Areas
 
 ### Neovim Configuration

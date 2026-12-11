@@ -17,6 +17,7 @@
     ./packages.nix
     ./claude.nix
     ./git.nix
+    ./ssh.nix
     ./nixvim.nix
     ./tmux.nix
     ./rest.nix
