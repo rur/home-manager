@@ -12,6 +12,45 @@
     # the model via /config won't persist across a rebuild).
     settings = {
       model = "opus[1m]";
+
+      # Keep credentials out of Claude's context. Deny beats allow at every
+      # scope, so projects can't re-allow these. A Read rule also blocks
+      # Edit/Write and recognised shell readers (cat, head, ...), but not a
+      # script that opens the file itself: this is a guardrail, not a sandbox.
+      # `//` anchors at the filesystem root, `~/` at home.
+      permissions.deny = [
+        # Credential stores
+        "Read(~/.ssh/**)"
+        "Read(~/.gnupg/**)"
+        "Read(~/.aws/**)"
+        "Read(~/.azure/**)"
+        "Read(~/.config/gcloud/**)"
+        "Read(~/.config/gh/**)"
+        "Read(~/.kube/**)"
+        "Read(~/.docker/config.json)"
+        "Read(~/.claude/.credentials.json)"
+        "Read(~/.git-credentials)"
+        "Read(~/.netrc)"
+        "Read(~/.npmrc)"
+        "Read(~/.pypirc)"
+        "Read(~/.secrets)"
+
+        # Project secrets, in any directory. Variants are listed one by one
+        # because `.env.*` would also block `.env.example`.
+        "Read(//**/.env)"
+        "Read(//**/.env.local)"
+        "Read(//**/.env.*.local)"
+        "Read(//**/.env.development)"
+        "Read(//**/.env.staging)"
+        "Read(//**/.env.production)"
+        "Read(//**/*.pem)"
+
+        # Commands that print stored credentials
+        "Bash(gh auth token *)"
+        "Bash(security find-generic-password *)"
+        "Bash(security find-internet-password *)"
+        "Bash(security dump-keychain *)"
+      ];
     };
 
     # ~/.claude/CLAUDE.md — global instructions applied everywhere.
