@@ -1,5 +1,2 @@
-# kill local ssh-agent daemon if it exists
-if [[ "$SSH_AGENT_PID" != "" ]] then
-  eval `ssh-agent -k`
-fi
-
+# The ssh-agent is managed by the OS/session, not by the shell, so there is
+# nothing to tear down here on logout.

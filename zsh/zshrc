@@ -1,9 +1,4 @@
 # Helpers
-# safe source
-function safe_source {
-  [ -f "$1" ] && source "$1"
-}
-
 # check if program is available
 function has_program {
   hash $1 2>/dev/null
@@ -15,10 +10,4 @@ function is_direnv_dir {
 
 ## Load direnv
 has_program direnv && eval "$(direnv hook zsh)"
-
-# get an SSH Agent started
-eval "$(ssh-agent -s -t 1800)"
-
-## Load secrets
-safe_source "$HOME/.secrets"
 
