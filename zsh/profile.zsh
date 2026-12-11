@@ -77,18 +77,16 @@ function tat {
 
 # find and edit
 function find_and_edit() {
-  if test -d .git
-  then
-    SOURCE="$(git ls-files)"
-  else
-    SOURCE="$(find . -type f)"
-  fi
-  files="$(fzf --preview='bat --color=always --paging=never --style=changes {} | head -$FZF_PREVIEW_LINES' --select-1 --multi --query="$@" <<< "$SOURCE")"
-  if [[ "$?" != "0" ]]
-  then
-    return 1
-  fi
-  vim $files
+  local selected
+  local -a files
+  selected="$(
+    if [[ -d .git ]]; then git ls-files -z; else find . -type f -print0; fi |
+      fzf --read0 --select-1 --multi --query="$*" \
+        --preview='bat --color=always --paging=never --style=changes -- {} | head -n "$FZF_PREVIEW_LINES"'
+  )" || return
+  files=("${(@f)selected}")
+  # `--` stops filenames like `+!cmd` being run as editor commands
+  nvim -- "${files[@]}"
 }
 
 function find_git_branch() {
