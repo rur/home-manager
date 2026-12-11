@@ -1,4 +1,4 @@
-# Shared configuration for every macOS machine. Machine files (macbookpro.nix, macbookair.nix)
+# Shared configuration for every macOS machine. Machine files (macbookair.nix)
 # import this and only set what differs between Macs.
 {
   config,

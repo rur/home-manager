@@ -43,25 +43,15 @@ Home environment setup, powered by [Nix](https://nixos.org/nix/) and [home-manag
 
 ## Machines
 
-### Macbook Pro
-The macbookpro configuration (`macbookpro.nix`) is for the Intel MacBook Pro. Its settings come from `darwin.nix`, which is shared by every Mac, and include:
-
-- **User**: ruaidhridevery with home directory at `/Users/ruaidhridevery`
-- **Platform**: x86_64-darwin
-- **Shell**: Zsh
-- **Unstable packages**: claude-code (with symlink at `~/.local/bin/claude-code` for claudecode.nvim compatibility)
-- **Code search paths**: `CODE_PATH` set to `~/code` and `~/learning`
-- **Nix garbage collection**: Automated cleanup via launchd job — runs `nix-collect-garbage -d` every Sunday at 03:00
-
-Apply with: `make macbookpro`
-
 ### Macbook Air
-The macbookair configuration (`macbookair.nix`) is for the Apple Silicon MacBook Air. It uses the same shared `darwin.nix` settings as the Macbook Pro:
+The macbookair configuration (`macbookair.nix`) is for the Apple Silicon MacBook Air. Its settings come from `darwin.nix`, which is shared by every Mac, and include:
 
 - **User**: ruaidhridevery with home directory at `/Users/ruaidhridevery`
 - **Platform**: aarch64-darwin
 - **Shell**: Zsh
-- Same packages, `CODE_PATH` and weekly garbage collection as the Macbook Pro
+- **Unstable packages**: claude-code (with symlink at `~/.local/bin/claude-code` for claudecode.nvim compatibility)
+- **Code search paths**: `CODE_PATH` set to `~/code` and `~/learning`
+- **Nix garbage collection**: Automated cleanup via launchd job — runs `nix-collect-garbage -d` every Sunday at 03:00
 
 Apply with: `make macbookair`
 

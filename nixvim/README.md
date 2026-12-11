@@ -92,8 +92,8 @@ nix flake check
 # Apply for chromebook
 make chromebook
 
-# Apply for macbookpro
-make macbookpro
+# Apply for macbookair
+make macbookair
 ```
 
 ## Portable Glyph Reference

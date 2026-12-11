@@ -1,4 +1,4 @@
-.PHONY: help chromebook chromebook-update chromebook-remove macbookpro macbookpro-update macbookpro-remove macbookair macbookair-update macbookair-remove flakeupdate fmt check
+.PHONY: help chromebook chromebook-update chromebook-remove macbookair macbookair-update macbookair-remove flakeupdate fmt check
 
 .DEFAULT_GOAL := help
 
@@ -12,15 +12,6 @@ chromebook-update: | flakeupdate chromebook
 
 chromebook-remove:
 	nix run . -- uninstall --flake '.#ruaidhridevery@chromebook'
-	echo 'Home manager uninstalled, I recommend restarting your session'
-
-macbookpro:
-	nix run . -- switch --flake '.#ruaidhridevery@macbookpro' -b backup
-
-macbookpro-update: | flakeupdate macbookpro
-
-macbookpro-remove:
-	nix run . -- uninstall --flake '.#ruaidhridevery@macbookpro'
 	echo 'Home manager uninstalled, I recommend restarting your session'
 
 macbookair:

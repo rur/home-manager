@@ -4,21 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-This is a Nix Home Manager configuration repository that manages dotfiles and package installations across multiple machines (chromebook, macbookpro and macbookair). The configuration uses Nix flakes for reproducible builds and includes shell environments, editor configs, and development tools.
+This is a Nix Home Manager configuration repository that manages dotfiles and package installations across multiple machines (chromebook and macbookair). The configuration uses Nix flakes for reproducible builds and includes shell environments, editor configs, and development tools.
 
 ## Architecture
 
 The repository follows a modular architecture:
 
-- **Machine-specific configs**: `chromebook.nix`, `macbookpro.nix` and `macbookair.nix` are the entry points for each machine
-- **Shared macOS config**: `darwin.nix` is imported by `macbookpro.nix` and `macbookair.nix`, which only set what differs between Macs
+- **Machine-specific configs**: `chromebook.nix` and `macbookair.nix` are the entry points for each machine
+- **Shared macOS config**: `darwin.nix` is imported by `macbookair.nix`, which only sets what differs between Macs
 - **Feature modules**: Individual `.nix` files for specific tools (git.nix, vim.nix, tmux.nix, etc.)
 - **Nested configurations**: The `nvim/` directory contains a separate flake for Neovim configuration
 - **Supporting files**: Shell configuration files in `bash/`, `zsh/`, and `git/` directories
 
 The flake.nix defines these home configurations:
 - `ruaidhridevery@chromebook` (x86_64-linux)
-- `ruaidhridevery@macbookpro` (x86_64-darwin with unstable packages)
 - `ruaidhridevery@macbookair` (aarch64-darwin with unstable packages)
 
 ## Common Commands
@@ -27,16 +26,15 @@ The flake.nix defines these home configurations:
 ```bash
 # Apply configuration for specific machine
 make chromebook        # Apply chromebook config
-make macbookpro        # Apply macbookpro config
 make macbookair        # Apply macbookair config
 
 # Update flake dependencies and apply
 make chromebook-update  # Update deps + apply chromebook
-make macbookpro-update  # Update deps + apply macbookpro
+make macbookair-update  # Update deps + apply macbookair
 
 # Remove home-manager configuration
 make chromebook-remove
-make macbookpro-remove
+make macbookair-remove
 
 # Update flake dependencies only
 make flakeupdate
@@ -48,10 +46,10 @@ make flakeupdate
 nix flake check
 
 # Build specific configuration without applying
-nix build '.#homeConfigurations."ruaidhridevery@macbookpro".activationPackage'
+nix build '.#homeConfigurations."ruaidhridevery@macbookair".activationPackage'
 
 # Show what changes would be applied
-nix run . -- switch --flake '.#ruaidhridevery@macbookpro' --dry-run
+nix run . -- switch --flake '.#ruaidhridevery@macbookair' --dry-run
 ```
 
 ## Command Constraints
@@ -73,13 +71,13 @@ The `nvim/` directory contains a separate flake-based Neovim configuration with:
 
 ### Package Management
 - Core packages defined in `packages.nix`
-- Unstable packages (like claude-code) available on macbookpro via `pkgs-unstable`
+- Unstable packages (like claude-code) available on macbookair via `pkgs-unstable`
 - Machine-specific package lists in respective config files
 
 ## File Modification Patterns
 
 When editing configuration:
-1. **Machine configs** (`chromebook.nix`, `macbookpro.nix`): Add new module imports here
+1. **Machine configs** (`chromebook.nix`, `macbookair.nix`): Add new module imports here
 2. **Feature modules**: Create/edit individual `.nix` files for specific tools
 3. **Dotfiles**: Place shell configs in appropriate subdirectories (`bash/`, `zsh/`, `git/`)
 4. **Neovim**: Edit files in `nvim/lua/user/` for editor customization
