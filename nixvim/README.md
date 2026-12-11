@@ -89,9 +89,6 @@ After making changes:
 # Test the configuration
 nix flake check
 
-# Apply for chromebook
-make chromebook
-
 # Apply for macbookair
 make macbookair
 ```

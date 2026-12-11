@@ -51,10 +51,6 @@
       formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt;
 
       homeConfigurations = {
-        "ruaidhridevery@chromebook" = mkHome {
-          system = "x86_64-linux";
-          module = ./chromebook.nix;
-        };
         "ruaidhridevery@macbookair" = mkHome {
           system = "aarch64-darwin";
           module = ./macbookair.nix;

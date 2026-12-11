@@ -15,7 +15,6 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
       - run: nix flake check
-      - run: nix build '.#homeConfigurations."ruaidhridevery@chromebook".activationPackage'
       - run: nix build '.#homeConfigurations."operator@agent-host".activationPackage'
 
   build-darwin-arm:

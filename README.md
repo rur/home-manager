@@ -55,18 +55,6 @@ The macbookair configuration (`macbookair.nix`) is for the Apple Silicon MacBook
 
 Apply with: `make macbookair`
 
-### Chromebook
-The chromebook configuration (`chromebook.nix`) is designed for Linux systems and includes:
-
-- **User**: ruaidhridevery with home directory at `/home/ruaidhridevery`
-- **Platform**: x86_64-linux
-- **Shell**: Bash
-- **Unstable packages**: claude-code
-- **Code search paths**: `CODE_PATH` set to `~/code`
-- **Nix garbage collection**: Not configured — run `nix-collect-garbage -d` manually as needed
-
-Apply with: `make chromebook`
-
 ### Agent Host
 The agent-operator configuration (`agent-operator.nix`) is designed for a headless Linux agent environment and includes:
 
