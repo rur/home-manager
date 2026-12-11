@@ -4,20 +4,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-This is a Nix Home Manager configuration repository that manages dotfiles and package installations across multiple machines (chromebook and macbookpro). The configuration uses Nix flakes for reproducible builds and includes shell environments, editor configs, and development tools.
+This is a Nix Home Manager configuration repository that manages dotfiles and package installations across multiple machines (chromebook, macbookpro and macbookair). The configuration uses Nix flakes for reproducible builds and includes shell environments, editor configs, and development tools.
 
 ## Architecture
 
 The repository follows a modular architecture:
 
-- **Machine-specific configs**: `chromebook.nix` and `macbookpro.nix` are the entry points for each machine
+- **Machine-specific configs**: `chromebook.nix`, `macbookpro.nix` and `macbookair.nix` are the entry points for each machine
+- **Shared macOS config**: `darwin.nix` is imported by `macbookpro.nix` and `macbookair.nix`, which only set what differs between Macs
 - **Feature modules**: Individual `.nix` files for specific tools (git.nix, vim.nix, tmux.nix, etc.)
 - **Nested configurations**: The `nvim/` directory contains a separate flake for Neovim configuration
 - **Supporting files**: Shell configuration files in `bash/`, `zsh/`, and `git/` directories
 
-The flake.nix defines two home configurations:
+The flake.nix defines these home configurations:
 - `ruaidhridevery@chromebook` (x86_64-linux)
 - `ruaidhridevery@macbookpro` (x86_64-darwin with unstable packages)
+- `ruaidhridevery@macbookair` (aarch64-darwin with unstable packages)
 
 ## Common Commands
 
@@ -26,6 +28,7 @@ The flake.nix defines two home configurations:
 # Apply configuration for specific machine
 make chromebook        # Apply chromebook config
 make macbookpro        # Apply macbookpro config
+make macbookair        # Apply macbookair config
 
 # Update flake dependencies and apply
 make chromebook-update  # Update deps + apply chromebook

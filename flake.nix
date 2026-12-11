@@ -46,10 +46,12 @@
     {
       packages.x86_64-linux.default = home-manager.packages.x86_64-linux.default;
       packages.x86_64-darwin.default = home-manager.packages.x86_64-darwin.default;
+      packages.aarch64-darwin.default = home-manager.packages.aarch64-darwin.default;
 
       # `nix fmt` formats every .nix file with the RFC 166 style.
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
       formatter.x86_64-darwin = nixpkgs.legacyPackages.x86_64-darwin.nixfmt;
+      formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt;
 
       homeConfigurations = {
         "ruaidhridevery@chromebook" = mkHome {
@@ -59,6 +61,10 @@
         "ruaidhridevery@macbookpro" = mkHome {
           system = "x86_64-darwin";
           module = ./macbookpro.nix;
+        };
+        "ruaidhridevery@macbookair" = mkHome {
+          system = "aarch64-darwin";
+          module = ./macbookair.nix;
         };
         "operator@agent-host" = mkHome {
           system = "x86_64-linux";
